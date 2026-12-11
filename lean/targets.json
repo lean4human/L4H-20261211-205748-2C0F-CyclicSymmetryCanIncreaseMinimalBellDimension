@@ -24,6 +24,30 @@
           "value": "本题询问，对量子策略施加循环对称性，是否会增加达到循环不变贝尔不等式最大违反所需的最小局部希尔伯特空间维数。"
         }
       },
+      "review": {
+        "boundary_cases": "At two parties cyclic and full permutation invariance coincide. A single setting or outcome per party cannot produce the required strict violation. Dimension one yields product responses, and the finite cycle wraps the last party back to the first.",
+        "correspondence": {
+          "conclusion": "The optimum is attained at the least unrestricted positive local dimension, is strictly greater than the value of every cyclic strategy at that dimension, and is achieved by a cyclic strategy at some larger finite dimension.",
+          "correspondence": "Finite function types encode party tuples and matrix indices. Conditional probabilities are the real Born trace, Bell values sum real coefficients against these probabilities, and a one-step generator implements each cyclic equality.",
+          "definitions": "Section Two gives deterministic local behavior, density operators, positive operator-valued measures, Born probabilities and the minimal maximizing dimension. Definitions Two and Three and the end of Section Three specify coefficient and strategy symmetry and its multipartite context.",
+          "hypotheses": "The example has finitely many parties, settings and outcomes, real cyclically invariant coefficients, and an attained quantum maximum strictly exceeding the deterministic local bound.",
+          "reviewer": "site-review-yrp-jSnBnP9cO7mGslTXim82W3XG5yjXFIQyuBPZ934",
+          "scope": "The multipartite reading starts with three parties and permits any finite setting and outcome alphabets capable of strict violation. The cyclic subgroup may coexist with other symmetries. The target has existential polarity and retains the concrete larger-dimension attainment from the trade-off.",
+          "source_statement": "The final paragraph of Section Eight on page thirteen of the fourth preprint asks whether Bell inequalities invariant under cyclic party permutations can show the same dimension and symmetry trade-off."
+        },
+        "dependencies": "The recorded correspondence uses Section Two, Definitions Two and Three, the end of Section Three, Section Five, Section Eight, and Appendix C. The cited translational symmetrization concerns the larger finite-dimensional realization.",
+        "domains": "All dimensions and alphabets are finite. States and effects are complex matrices, while coefficients, probabilities and Bell values are real. The global bound ranges over all positive local dimensions and all valid strategies.",
+        "evidence": {
+          "audit_sha256": "fc2efea21291a0b51590776af7ad7c9ed0f07cd85e38665b0d41d8a79dabd504",
+          "owner_pull_request": 1,
+          "proposal_sha256": "11bb18ae92a3fccb1148c3c0b657f9550538608b141edd5d7a03d05b01a77280"
+        },
+        "nonvacuity": "The statement requires a strict local violation and two valid global maximizing strategies. The smaller-dimension and cyclic minimum conditions exclude lower-dimensional or symmetric attaining witnesses in their respective domains.",
+        "preparer": "site-publication-a554f9d5f406857bb0ef3624993d4026801bf13f",
+        "reviewer": "site-review-yrp-jSnBnP9cO7mGslTXim82W3XG5yjXFIQyuBPZ934",
+        "source_sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad",
+        "target_digest": "7bda3e0bbe116f0d2d971ee3b5022eb5f2471e51b149a97c789c9a6127faf2ea"
+      },
       "source": {
         "authors": [
           "Hsin-Yu Hsu",
@@ -40,7 +64,7 @@
         "revision": "a554f9d5f406857bb0ef3624993d4026801bf13f",
         "sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7bda3e0bbe116f0d2d971ee3b5022eb5f2471e51b149a97c789c9a6127faf2ea"
     }
   }

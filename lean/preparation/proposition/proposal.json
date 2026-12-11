@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite Bell scenario with $N\\ge 3$ parties, $m\\ge 2$ settings per party and $n\\ge 2$ outcomes per setting",
+      "id": "finite-scenario",
+      "lean_fragment": "Finset.univ.sum fun j : Fin N → Fin D =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[k]=\\{0,\\ldots,k-1\\}$ and let $\\tau(p)=p+1\\bmod N$ for $p\\in[N]$. The setting and outcome tuples are $x\\in[m]^N$ and $a\\in[n]^N$.",
+      "id": "cyclic-party-index",
+      "lean_fragment": "let next : Fin N → Fin N :=\n      fun p => ⟨(p.val + 1) % N, Nat.mod_lt _ (lt_of_lt_of_le (by decide : 0 < 3) hN)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients of $I_\\beta(P)=\\sum_{x,a}\\beta(x,a)P(a\\mid x)$ satisfy $\\beta(x\\circ\\tau,a\\circ\\tau)=\\beta(x,a)$ for all $x,a$.",
+      "id": "bell-functional",
+      "lean_fragment": "ρ i j * (Finset.univ.prod fun p : Fin N => M p (x p) (a p) (j p) (i p))).re\n    2 ≤ m ∧ 2 ≤ n ∧\n      ∃ (β : (Fin N → Fin m) → (Fin N → Fin n) → ℝ) (q : ℝ) (d : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local bound is the maximum over deterministic response functions $f_p:[m]\\to[n]$ for all parties, evaluated at $a_p=f_p(x_p)$ for each setting tuple.",
+      "id": "local-bound",
+      "lean_fragment": "(∀ (x : Fin N → Fin m) (a : Fin N → Fin n), β (x ∘ next) (a ∘ next) = β x a) ∧\n        (∀ f : Fin N → Fin m → Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A strategy of local dimension $D\\ge 1$ consists of a positive semidefinite density operator $\\rho$ of trace one on $(\\mathbb C^D)^{\\otimes N}$",
+      "id": "quantum-state",
+      "lean_fragment": "let positive (ι : Type) [Fintype ι] (A : Matrix ι ι ℂ) : Prop :=\n      (∀ i j, A i j = star (A j i)) ∧\n        ∀ v : ι → ℂ,\n          0 ≤ (Finset.univ.sum fun i : ι =>\n            Finset.univ.sum fun j : ι => star (v i) * A i j * v j).re\n    let valid (D : ℕ) (ρ : State D) (M : Measurements D) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive operator-valued measures $\\{M^{(p)}_{a\\mid x}\\}_{a\\in[n]}$ on $\\mathbb C^D$ for every party $p$ and its setting $x$. For each such measure the effects are positive semidefinite and sum to the identity.",
+      "id": "local-povms",
+      "lean_fragment": "positive (Fin N → Fin D) ρ ∧\n        (Finset.univ.sum fun i : Fin N → Fin D => ρ i i) = 1 ∧\n        (∀ (p : Fin N) (x : Fin m) (a : Fin n), positive (Fin D) (M p x a)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P(a\\mid x)=\\operatorname{tr}\\!\\left(\\rho\\bigotimes_{p=0}^{N-1}M^{(p)}_{a_p\\mid x_p}\\right).$$",
+      "id": "born-probability",
+      "lean_fragment": "(∀ i j : Fin N → Fin D, ρ (i ∘ next) (j ∘ next) = ρ i j) ∧\n        ∀ (p q : Fin N) (x : Fin m) (a : Fin n), M p x a = M q x a\n    let born (D : ℕ) (ρ : State D) (M : Measurements D)\n        (x : Fin N → Fin m) (a : Fin N → Fin n) : ℝ :=\n      (Finset.univ.sum fun i : Fin N → Fin D =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cyclic invariance of the strategy means that $\\rho=U_\\tau\\rho U_\\tau^\\dagger$, where $U_\\tau$ permutes the tensor factors by $\\tau$, and that all parties use the same effects for each setting and outcome.",
+      "id": "cyclic-strategy",
+      "lean_fragment": "∀ (p : Fin N) (x : Fin m) (i j : Fin D),\n          (Finset.univ.sum fun a : Fin n => M p x a i j) = (if i = j then 1 else 0)\n    let cyclic (D : ℕ) (ρ : State D) (M : Measurements D) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its global quantum maximum $q$ over all finite-dimensional strategies strictly exceeds the local bound.",
+      "id": "global-maximum",
+      "lean_fragment": "Finset.univ.sum fun a : Fin N → Fin n => β x a * born D ρ M x a\n         (∀ (D : ℕ) (ρ : State D) (M : Measurements D),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a positive integer $d$ and a strategy of local dimension $d$ attaining $q$.",
+      "id": "minimum-attainment",
+      "lean_fragment": "0 < D → valid D ρ M → value D ρ M ≤ q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every strategy of smaller positive local dimension has value strictly below $q$.",
+      "id": "smaller-dimensions",
+      "lean_fragment": "(∃ (ρ : State d) (M : Measurements d), valid d ρ M ∧ value d ρ M = q) ∧\n         (∀ (D : ℕ) (ρ : State D) (M : Measurements D),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every cyclically invariant strategy of local dimension $d$ has value strictly below $q$.",
+      "id": "cyclic-minimum-obstruction",
+      "lean_fragment": "0 < D → D < d → valid D ρ M → value D ρ M < q) ∧\n         (∀ (ρ : State d) (M : Measurements d),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Some cyclically invariant strategy of finite local dimension greater than $d$ attains $q$.",
+      "id": "larger-cyclic-attainment",
+      "lean_fragment": "valid d ρ M → cyclic d ρ M → value d ρ M < q) ∧\n         ∃ D : ℕ, d < D ∧ ∃ (ρ : State D) (M : Measurements D),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a554f9d5f406857bb0ef3624993d4026801bf13f",
+  "reading": {
+    "en": {
+      "contribution": "The statement formulates the cyclic question as existence of a finite Bell scenario and a cyclically invariant functional with a strict local violation. It distinguishes attainment at the least unrestricted local dimension, strict suboptimality for every cyclic strategy at that dimension, and attainment by a cyclic strategy at a larger finite dimension.",
+      "credit": "Hsin-Yu Hsu, Gelo Noel M. Tabia, Kai-Siang Chen, Mu-En Liu, Tamás Vértesi, Nicolas Brunner and Yeong-Cherng Liang pose the question in their conclusion. They cite Grandjean and colleagues, Tura and colleagues, and Wang, Singh and Navascués for cyclic Bell settings and credit Tura and colleagues for the translational symmetrization construction.",
+      "motivation": "Party symmetry can reduce the complexity of optimizing a Bell violation. The authors ask whether maintaining cyclic symmetry in an actual quantum strategy can increase the minimum local Hilbert space dimension needed to attain the greatest violation.",
+      "statement": "Does there exist a finite Bell scenario with $N\\ge 3$ parties, $m\\ge 2$ settings per party and $n\\ge 2$ outcomes per setting, and a real Bell functional $I_\\beta$ invariant under the one-step cyclic permutation of the parties, with the following properties?\n\n- Its global quantum maximum $q$ over all finite-dimensional strategies strictly exceeds the local bound.\n- There is a positive integer $d$ and a strategy of local dimension $d$ attaining $q$. Every strategy of smaller positive local dimension has value strictly below $q$.\n- Every cyclically invariant strategy of local dimension $d$ has value strictly below $q$. Some cyclically invariant strategy of finite local dimension greater than $d$ attains $q$.",
+      "title": "Can cyclic symmetry increase the local dimension needed for maximal Bell violation?"
+    },
+    "zh": {
+      "contribution": "本题将原问表述为有限贝尔场景和循环不变泛函的存在性问题。全局量子最大值须严格超过局域上界。在无对称限制的最小维数上必须可以取等，在这一维数上所有循环不变策略均严格次优，并有较大有限维数的循环不变策略达到同一最大值。",
+      "credit": "Hsin-Yu Hsu、Gelo Noel M. Tabia、Kai-Siang Chen、Mu-En Liu、Tamás Vértesi、Nicolas Brunner 和 Yeong-Cherng Liang 在结论中提出此问。作者引用 Grandjean 等人、Tura 等人以及 Wang、Singh 和 Navascués 关于循环不变贝尔场景的工作，并将平移对称化构造归功于 Tura 等人。",
+      "motivation": "利用参与方的对称性可以降低优化贝尔违反的复杂度。作者询问，对量子策略本身施加循环对称性，是否会增加达到最大违反所需的最小局部希尔伯特空间维数。",
+      "statement": "是否存在一个有限贝尔场景，包含 $N\\ge 3$ 个参与方，每方有 $m\\ge 2$ 个测量设置，每个设置有 $n\\ge 2$ 个结果，以及一个在参与方循环移位一步下不变的实值贝尔泛函 $I_\\beta$，满足以下条件？\n\n- 在所有有限维量子策略上的全局量子最大值 $q$ 严格高于局域上界。\n- 存在正整数 $d$，使得某个局部维数为 $d$ 的策略达到 $q$，而任何局部维数为更小正整数的策略取值均严格低于 $q$。\n- 所有局部维数为 $d$ 的循环不变策略取值均严格低于 $q$，并且存在局部维数有限且大于 $d$ 的循环不变策略达到 $q$。",
+      "title": "循环对称性会提高达到最大贝尔违反所需的局部维数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205748-2C0F-CyclicSymmetryCanIncreaseMinimalBellDimension",
+  "review_scope": {
+    "boundary_cases": "At two parties cyclic and full permutation invariance coincide. A single setting or outcome per party cannot produce the required strict violation. Dimension one yields product responses, and the finite cycle wraps the last party back to the first.",
+    "correspondence": {
+      "conclusion": "The optimum is attained at the least unrestricted positive local dimension, is strictly greater than the value of every cyclic strategy at that dimension, and is achieved by a cyclic strategy at some larger finite dimension.",
+      "correspondence": "Finite function types encode party tuples and matrix indices. Conditional probabilities are the real Born trace, Bell values sum real coefficients against these probabilities, and a one-step generator implements each cyclic equality.",
+      "definitions": "Section Two gives deterministic local behavior, density operators, positive operator-valued measures, Born probabilities and the minimal maximizing dimension. Definitions Two and Three and the end of Section Three specify coefficient and strategy symmetry and its multipartite context.",
+      "hypotheses": "The example has finitely many parties, settings and outcomes, real cyclically invariant coefficients, and an attained quantum maximum strictly exceeding the deterministic local bound.",
+      "reviewer": "site-review-yrp-jSnBnP9cO7mGslTXim82W3XG5yjXFIQyuBPZ934",
+      "scope": "The multipartite reading starts with three parties and permits any finite setting and outcome alphabets capable of strict violation. The cyclic subgroup may coexist with other symmetries. The target has existential polarity and retains the concrete larger-dimension attainment from the trade-off.",
+      "source_statement": "The final paragraph of Section Eight on page thirteen of the fourth preprint asks whether Bell inequalities invariant under cyclic party permutations can show the same dimension and symmetry trade-off."
+    },
+    "dependencies": "The recorded correspondence uses Section Two, Definitions Two and Three, the end of Section Three, Section Five, Section Eight, and Appendix C. The cited translational symmetrization concerns the larger finite-dimensional realization.",
+    "domains": "All dimensions and alphabets are finite. States and effects are complex matrices, while coefficients, probabilities and Bell values are real. The global bound ranges over all positive local dimensions and all valid strategies.",
+    "nonvacuity": "The statement requires a strict local violation and two valid global maximizing strategies. The smaller-dimension and cyclic minimum conditions exclude lower-dimensional or symmetric attaining witnesses in their respective domains.",
+    "preparer": "site-publication-a554f9d5f406857bb0ef3624993d4026801bf13f",
+    "reviewer": "site-review-yrp-jSnBnP9cO7mGslTXim82W3XG5yjXFIQyuBPZ934",
+    "source_sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad",
+    "target_digest": "7bda3e0bbe116f0d2d971ee3b5022eb5f2471e51b149a97c789c9a6127faf2ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hsin-Yu Hsu",
+      "Gelo Noel M. Tabia",
+      "Kai-Siang Chen",
+      "Mu-En Liu",
+      "Tamás Vértesi",
+      "Nicolas Brunner",
+      "Yeong-Cherng Liang"
+    ],
+    "locator": "Page thirteen, final paragraph of Section Eight. See Section Two, subsection B for minimal dimension, Definition Three in Section Three for strategy symmetry, and the end of Section Three for multipartite translational symmetry.",
+    "path": "README.md",
+    "prior_credit": "Hsu and coauthors posed this question in the conclusion. They cite Grandjean and coauthors, Tura and coauthors, and Wang, Singh and Navascués for translationally invariant Bell inequalities and related multipartite settings. They credit Tura and coauthors with a translational symmetrization construction.",
+    "revision": "a554f9d5f406857bb0ef3624993d4026801bf13f",
+    "sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad"
+  },
+  "source_digest": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad",
+  "sources": {
+    "README.md": {
+      "sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (N m n : ℕ), ∃ hN : 3 ≤ N,\n    let next : Fin N → Fin N :=\n      fun p => ⟨(p.val + 1) % N, Nat.mod_lt _ (lt_of_lt_of_le (by decide : 0 < 3) hN)⟩\n    let State (D : ℕ) := Matrix (Fin N → Fin D) (Fin N → Fin D) ℂ\n    let Measurements (D : ℕ) := Fin N → Fin m → Fin n → Matrix (Fin D) (Fin D) ℂ\n    let positive (ι : Type) [Fintype ι] (A : Matrix ι ι ℂ) : Prop :=\n      (∀ i j, A i j = star (A j i)) ∧\n        ∀ v : ι → ℂ,\n          0 ≤ (Finset.univ.sum fun i : ι =>\n            Finset.univ.sum fun j : ι => star (v i) * A i j * v j).re\n    let valid (D : ℕ) (ρ : State D) (M : Measurements D) : Prop :=\n      positive (Fin N → Fin D) ρ ∧\n        (Finset.univ.sum fun i : Fin N → Fin D => ρ i i) = 1 ∧\n        (∀ (p : Fin N) (x : Fin m) (a : Fin n), positive (Fin D) (M p x a)) ∧\n        ∀ (p : Fin N) (x : Fin m) (i j : Fin D),\n          (Finset.univ.sum fun a : Fin n => M p x a i j) = (if i = j then 1 else 0)\n    let cyclic (D : ℕ) (ρ : State D) (M : Measurements D) : Prop :=\n      (∀ i j : Fin N → Fin D, ρ (i ∘ next) (j ∘ next) = ρ i j) ∧\n        ∀ (p q : Fin N) (x : Fin m) (a : Fin n), M p x a = M q x a\n    let born (D : ℕ) (ρ : State D) (M : Measurements D)\n        (x : Fin N → Fin m) (a : Fin N → Fin n) : ℝ :=\n      (Finset.univ.sum fun i : Fin N → Fin D =>\n        Finset.univ.sum fun j : Fin N → Fin D =>\n          ρ i j * (Finset.univ.prod fun p : Fin N => M p (x p) (a p) (j p) (i p))).re\n    2 ≤ m ∧ 2 ≤ n ∧\n      ∃ (β : (Fin N → Fin m) → (Fin N → Fin n) → ℝ) (q : ℝ) (d : ℕ),\n        0 < d ∧\n        (∀ (x : Fin N → Fin m) (a : Fin N → Fin n), β (x ∘ next) (a ∘ next) = β x a) ∧\n        (∀ f : Fin N → Fin m → Fin n,\n          (Finset.univ.sum fun x : Fin N → Fin m => β x (fun p => f p (x p))) < q) ∧\n        (let value (D : ℕ) (ρ : State D) (M : Measurements D) : ℝ :=\n           Finset.univ.sum fun x : Fin N → Fin m =>\n             Finset.univ.sum fun a : Fin N → Fin n => β x a * born D ρ M x a\n         (∀ (D : ℕ) (ρ : State D) (M : Measurements D),\n           0 < D → valid D ρ M → value D ρ M ≤ q) ∧\n         (∃ (ρ : State d) (M : Measurements d), valid d ρ M ∧ value d ρ M = q) ∧\n         (∀ (D : ℕ) (ρ : State D) (M : Measurements D),\n           0 < D → D < d → valid D ρ M → value D ρ M < q) ∧\n         (∀ (ρ : State d) (M : Measurements d),\n           valid d ρ M → cyclic d ρ M → value d ρ M < q) ∧\n         ∃ D : ℕ, d < D ∧ ∃ (ρ : State D) (M : Measurements D),\n           valid D ρ M ∧ cyclic D ρ M ∧ value D ρ M = q)\n",
+    "state": "preparing",
+    "target_digest": "7bda3e0bbe116f0d2d971ee3b5022eb5f2471e51b149a97c789c9a6127faf2ea"
+  },
+  "target_id": "proposition"
+}
