@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205748-2C0F-CyclicSymmetryCanIncreaseMinimalBellDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite Bell scenario with $N\\ge 3$ parties, $m\\ge 2$ settings per party and $n\\ge 2$ outcomes per setting, and a real Bell functional $I_\\beta$ invariant under the one-step cyclic permutation of the parties, with the following properties?\n\n- Its global quantum maximum $q$ over all finite-dimensional strategies strictly exceeds the local bound.\n- There is a positive integer $d$ and a strategy of local dimension $d$ attaining $q$. Every strategy of smaller positive local dimension has value strictly below $q$.\n- Every cyclically invariant strategy of local dimension $d$ has value strictly below $q$. Some cyclically invariant strategy of finite local dimension greater than $d$ attains $q$.",
+          "title": "Can cyclic symmetry increase the local dimension needed for maximal Bell violation?",
+          "value": "The question asks whether imposing cyclic symmetry on a quantum strategy can raise the minimum local Hilbert-space dimension required for the maximal violation of a cyclically invariant Bell inequality."
+        },
+        "zh": {
+          "statement": "是否存在一个有限贝尔场景，包含 $N\\ge 3$ 个参与方，每方有 $m\\ge 2$ 个测量设置，每个设置有 $n\\ge 2$ 个结果，以及一个在参与方循环移位一步下不变的实值贝尔泛函 $I_\\beta$，满足以下条件？\n\n- 在所有有限维量子策略上的全局量子最大值 $q$ 严格高于局域上界。\n- 存在正整数 $d$，使得某个局部维数为 $d$ 的策略达到 $q$，而任何局部维数为更小正整数的策略取值均严格低于 $q$。\n- 所有局部维数为 $d$ 的循环不变策略取值均严格低于 $q$，并且存在局部维数有限且大于 $d$ 的循环不变策略达到 $q$。",
+          "title": "循环对称性会提高达到最大贝尔违反所需的局部维数吗？",
+          "value": "本题询问，对量子策略施加循环对称性，是否会增加达到循环不变贝尔不等式最大违反所需的最小局部希尔伯特空间维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hsin-Yu Hsu",
+          "Gelo Noel M. Tabia",
+          "Kai-Siang Chen",
+          "Mu-En Liu",
+          "Tamás Vértesi",
+          "Nicolas Brunner",
+          "Yeong-Cherng Liang"
+        ],
+        "locator": "Page thirteen, final paragraph of Section Eight. See Section Two, subsection B for minimal dimension, Definition Three in Section Three for strategy symmetry, and the end of Section Three for multipartite translational symmetry.",
+        "path": "README.md",
+        "prior_credit": "Hsu and coauthors posed this question in the conclusion. They cite Grandjean and coauthors, Tura and coauthors, and Wang, Singh and Navascués for translationally invariant Bell inequalities and related multipartite settings. They credit Tura and coauthors with a translational symmetrization construction.",
+        "revision": "a554f9d5f406857bb0ef3624993d4026801bf13f",
+        "sha256": "21bd8484df82709d142a98c284c8399b277453bf5d3f04d44e4afdbebb557aad"
+      },
+      "state": "preparing",
+      "target_digest": "7bda3e0bbe116f0d2d971ee3b5022eb5f2471e51b149a97c789c9a6127faf2ea"
+    }
+  }
 }
